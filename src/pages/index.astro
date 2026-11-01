@@ -42,11 +42,35 @@ const standaardIcoon = '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>
 
 // Merken waarvoor we inbouwen (vertrouwensbalk). Pas de lijst gerust aan.
 // Van personenauto's en supercars tot vrachtwagens en grondverzetmachines.
+// Logo's staan in public/images/merken/.
 const merken = [
-  'BMW', 'Audi', 'Mercedes-Benz', 'Volkswagen', 'Porsche', 'Ferrari', 'Lamborghini',
-  'Volvo', 'Tesla', 'Ford', 'Toyota', 'Renault', 'Peugeot', 'Citroën', 'Opel',
-  'DAF', 'MAN', 'Scania', 'Iveco',
-  'Takeuchi', 'Doosan', 'Wacker Neuson', 'Knikmops', 'Caterpillar', 'Kubota', 'JCB', 'Bobcat',
+  { naam: 'BMW', logo: 'bmw.svg' },
+  { naam: 'Audi', logo: 'audi.svg' },
+  { naam: 'Mercedes-Benz', logo: 'mercedes-benz.svg' },
+  { naam: 'Volkswagen', logo: 'volkswagen.svg' },
+  { naam: 'Porsche', logo: 'porsche.svg' },
+  { naam: 'Ferrari', logo: 'ferrari.svg' },
+  { naam: 'Lamborghini', logo: 'lamborghini.svg' },
+  { naam: 'Volvo', logo: 'volvo.svg' },
+  { naam: 'Tesla', logo: 'tesla.svg' },
+  { naam: 'Ford', logo: 'ford.svg' },
+  { naam: 'Toyota', logo: 'toyota.svg' },
+  { naam: 'Renault', logo: 'renault.svg' },
+  { naam: 'Peugeot', logo: 'peugeot.webp' },
+  { naam: 'Citroën', logo: 'citroen.svg' },
+  { naam: 'Opel', logo: 'opel.svg' },
+  { naam: 'DAF', logo: 'daf.svg' },
+  { naam: 'MAN', logo: 'man.webp' },
+  { naam: 'Scania', logo: 'scania.svg' },
+  { naam: 'Iveco', logo: 'iveco.svg' },
+  { naam: 'Takeuchi', logo: 'takeuchi.svg' },
+  { naam: 'Doosan', logo: 'doosan.svg' },
+  { naam: 'Wacker Neuson', logo: 'wacker-neuson.webp' },
+  { naam: 'Knikmops', logo: 'knikmops.svg' },
+  { naam: 'Caterpillar', logo: 'caterpillar.svg' },
+  { naam: 'Kubota', logo: 'kubota.svg' },
+  { naam: 'JCB', logo: 'jcb.svg' },
+  { naam: 'Bobcat', logo: 'bobcat.svg' },
 ];
 
 // Google reviews. Vul 'featurableId' in met je gratis Featurable widget-ID voor live reviews.
@@ -265,7 +289,7 @@ const faqSchema = {
     <div class="merquee" aria-hidden="true">
       <div class="merquee-track">
         {[...merken, ...merken].map((merk) => (
-          <span class="brand-word">{merk}</span>
+          <span class="brand-logo"><img src={`/images/merken/${merk.logo}`} alt={merk.naam} loading="lazy" decoding="async" /></span>
         ))}
       </div>
     </div>
@@ -557,15 +581,23 @@ const faqSchema = {
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
   .merquee-track {
-    display: inline-flex; align-items: center; gap: 3.5rem;
+    display: inline-flex; align-items: center; gap: 1.25rem;
     white-space: nowrap; width: max-content;
     animation: merquee-scroll 36s linear infinite;
   }
-  .brand-word {
-    font-weight: 800; font-size: 1.6rem; letter-spacing: 0.04em;
-    color: #4b5563; transition: color .3s ease;
+  /* Lichte tegel zodat ook donkere logo's zichtbaar zijn op de zwarte achtergrond */
+  .brand-logo {
+    display: flex; align-items: center; justify-content: center;
+    width: 9.5rem; height: 4.5rem; padding: 0.9rem 1.2rem;
+    background: rgba(255, 255, 255, 0.92); border-radius: 0.75rem;
+    opacity: 0.8; transition: opacity .3s ease;
   }
-  .brand-word:hover { color: #fff; }
+  .brand-logo img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    filter: grayscale(1); transition: filter .3s ease;
+  }
+  .brand-logo:hover { opacity: 1; }
+  .brand-logo:hover img { filter: none; }
   @keyframes merquee-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
