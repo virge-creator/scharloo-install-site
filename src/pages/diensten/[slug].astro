@@ -185,9 +185,16 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
             <div class="reveal motion-card relative overflow-hidden bg-gray-950 border border-gray-800 hover:border-brand transition-colors">
               <div class="absolute inset-x-0 top-0 h-1 bg-brand z-10"></div>
               {v.afbeelding && (
-                <div class="aspect-[16/10] overflow-hidden border-b border-gray-800">
-                  <img src={v.afbeelding} alt={v.afbeeldingAlt ?? v.naam} class="w-full h-full object-cover" loading="lazy" />
-                </div>
+                v.contain ? (
+                  <div class="relative aspect-[16/10] overflow-hidden border-b border-gray-800 bg-black">
+                    <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(55% 65% at 50% 50%,rgba(22,129,222,.16),transparent 70%)"></div>
+                    <img src={v.afbeelding} alt={v.afbeeldingAlt ?? v.naam} class="relative w-full h-full object-contain p-8" loading="lazy" />
+                  </div>
+                ) : (
+                  <div class="aspect-[16/10] overflow-hidden border-b border-gray-800">
+                    <img src={v.afbeelding} alt={v.afbeeldingAlt ?? v.naam} class="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                )
               )}
               <div class="p-8">
                 <h3 class="text-2xl font-bold mb-3">{v.naam}</h3>
@@ -306,16 +313,27 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
       ) : (
         <!-- Meerdere prijzen: nette rij kaarten -->
         <div>
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+          <div class={`grid gap-6 sm:grid-cols-2 mx-auto ${dienst.prijzen.length === 4 ? 'lg:grid-cols-4 max-w-6xl' : 'lg:grid-cols-3 max-w-5xl'}`}>
             {dienst.prijzen.map((p) => (
-              <div class="reveal motion-card relative bg-gray-950 rounded-2xl ring-1 ring-white/10 overflow-hidden p-8 text-center">
+              <div class="reveal motion-card relative bg-gray-950 rounded-2xl ring-1 ring-white/10 overflow-hidden p-8 text-center flex flex-col">
                 <div class="absolute inset-x-0 top-0 h-1 bg-brand"></div>
+                {p.foto && (
+                  <div class="relative -mx-8 -mt-8 mb-6 h-40 flex items-center justify-center border-b border-white/10 bg-gradient-to-br from-brand/20 via-white/[0.03] to-transparent">
+                    <img src={p.foto} alt={p.naam} class="max-h-32 w-auto object-contain p-2" loading="lazy" />
+                  </div>
+                )}
                 <p class="text-gray-500 text-sm uppercase tracking-widest mb-4">{p.naam}</p>
                 <div class="flex items-end justify-center gap-2">
-                  <span class="text-gray-500 text-sm mb-1">vanaf</span>
+                  {!p.omschrijving && <span class="text-gray-500 text-sm mb-1">vanaf</span>}
                   <span class="text-4xl font-black text-white">{p.prijs}</span>
                 </div>
                 {p.detail && <p class="text-gray-400 text-sm mt-2">{p.detail}</p>}
+                {p.omschrijving && <p class="text-gray-400 text-sm leading-relaxed mt-5 mb-6">{p.omschrijving}</p>}
+                {p.bestelLink && (
+                  <a href={p.bestelLink} target="_blank" rel="noopener" class="mt-auto inline-flex items-center justify-center gap-2 bg-brand text-white rounded-full px-6 py-3 font-semibold hover:bg-white hover:text-black transition-all duration-300">
+                    Bestel &amp; betaal <span>→</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>

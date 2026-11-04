@@ -11,8 +11,12 @@ const beveiliging = [...alarmPakketten, ...volgPakketten];
 const bestelbaar = diensten.filter((d) => !!d.bestelLink);
 const directSlugs = new Set(bestelbaar.map((d) => d.slug));
 
+// Diensten met meerdere pakketten (bv. snelheidsbegrenzers) krijgen een eigen shop-blok.
+const pakketDiensten = diensten.filter((d) => d.genereerPagina && !directSlugs.has(d.slug) && d.prijzen.length > 1);
+const pakketSlugs = new Set(pakketDiensten.map((d) => d.slug));
+
 // Op aanvraag: de overige diensten met een eigen detailpagina (maatwerk / offerte).
-const opAanvraagDiensten = diensten.filter((d) => d.genereerPagina && !directSlugs.has(d.slug));
+const opAanvraagDiensten = diensten.filter((d) => d.genereerPagina && !directSlugs.has(d.slug) && !pakketSlugs.has(d.slug));
 
 // Productfoto per dienst voor de shop-kaarten. Heeft een dienst hier geen foto,
 // dan toont de kaart automatisch een nette branded icoon-tegel.
@@ -141,6 +145,58 @@ const stappen = [
       </div>
     </div>
   </section>
+
+  <!-- Pakketten per dienst (bv. snelheidsbegrenzers) -->
+  {pakketDiensten.map((d) => (
+    <section class="py-20 md:py-24 bg-black border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-12">
+          <p class="text-brand font-medium tracking-widest uppercase mb-4">{d.title}</p>
+          <h2 class="heading-lg mb-4">Kies uw pakket<br /><span class="text-gray-500">vaste prijs</span></h2>
+          <p class="text-lg text-gray-400">{d.kort}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          {d.prijzen.map((p) => (
+            <div class="motion-card reveal group rounded-2xl bg-gray-950 ring-1 ring-white/10 hover:ring-brand overflow-hidden flex flex-col transition-all">
+              <div class="relative h-44 bg-gradient-to-br from-brand/20 via-white/[0.03] to-transparent flex items-center justify-center border-b border-white/10">
+                {p.foto ? (
+                  <img src={p.foto} alt={p.naam} loading="lazy" class="max-h-36 w-auto object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
+                ) : (
+                  <span class="flex items-center justify-center w-16 h-16 rounded-2xl bg-brand/15 text-brand ring-1 ring-brand/30">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={dienstIconen[d.slug] || standaardIcoon}></svg>
+                  </span>
+                )}
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="text-lg font-bold">{p.naam}</h3>
+                {p.omschrijving && <p class="text-gray-400 text-sm leading-relaxed mt-2 mb-5">{p.omschrijving}</p>}
+                <div class="mt-auto">
+                  <span class="text-3xl font-black text-white leading-none">{p.prijs}</span>
+                  {p.detail && <p class="text-gray-500 text-xs mt-1.5">{p.detail}</p>}
+                  <div class="mt-5 flex flex-col gap-2.5">
+                    {p.bestelLink ? (
+                      <a href={p.bestelLink} target="_blank" rel="noopener" class="motion-button inline-flex items-center justify-center gap-2 bg-brand text-white rounded-full px-6 py-3.5 font-semibold hover:bg-white hover:text-black transition-all duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        Bestel &amp; betaal
+                      </a>
+                    ) : (
+                      <a href={`/contact/?dienst=${d.slug}#formulier`} class="motion-button inline-flex items-center justify-center gap-2 bg-brand text-white rounded-full px-6 py-3.5 font-semibold hover:bg-white hover:text-black transition-all duration-300">
+                        Direct aanvragen
+                        <span>→</span>
+                      </a>
+                    )}
+                    <a href={dienstUrl(d)} class="inline-flex items-center justify-center rounded-full border border-white/20 text-white px-6 py-3 font-semibold hover:border-brand hover:text-brand transition-colors">
+                      Meer info
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
 
   <!-- Alarmsystemen & beveiliging (shop) -->
   <section class="py-20 md:py-24 bg-black border-t border-white/10">

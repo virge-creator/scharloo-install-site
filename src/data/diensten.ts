@@ -17,6 +17,9 @@ export interface Prijs {
   maand?: string;             // maandbedrag, bv '€15'
   maandDetail?: string;       // bv 'p/m excl. btw'
   maandOmschrijving?: string; // verkopende regel: wat het abonnement biedt
+  omschrijving?: string;      // korte uitleg per pakket (bij meerdere prijzen)
+  foto?: string;              // productfoto per pakket, gebruikt op de bestelpagina
+  bestelLink?: string;        // Stripe-betaallink per pakket. Leeg = "Direct aanvragen".
 }
 
 export interface Dienst {
@@ -39,7 +42,7 @@ export interface Dienst {
   afbeelding?: string;       // pad naar foto, bv '/images/diensten/target-blu-eye.jpg'
   afbeeldingAlt?: string;    // alt-tekst bij de foto (goed voor Google)
   afbeeldingen?: { src: string; alt: string; bijschrift: string; contain?: boolean }[];
-  varianten?: { naam: string; omschrijving: string; afbeelding?: string; afbeeldingAlt?: string }[]; // keuze-opties, bv weergave
+  varianten?: { naam: string; omschrijving: string; afbeelding?: string; afbeeldingAlt?: string; contain?: boolean }[]; // keuze-opties, bv weergave. contain = productfoto zonder bijsnijden
   variantenTitel?: string;   // kopje boven de varianten, bv 'Kies uw weergave'
 }
 
@@ -404,29 +407,79 @@ export const diensten: Dienst[] = [
     nummer: '13',
     title: 'Snelheidsbegrenzers',
     subtitle: 'Veilig en zuinig rijden',
-    kort: 'Een snelheidsbegrenzer houdt uw voertuig onder een ingestelde maximumsnelheid. Ideaal voor wagenparken en verhuurbedrijven, optioneel met een eigenaar-tag om de begrenzer vrij te geven.',
-    intro: 'Een snelheidsbegrenzer zorgt dat uw voertuig een ingestelde maximumsnelheid niet overschrijdt. Voor meer veiligheid, lager brandstofverbruik en minder boetes, ideaal voor wagenparken en verhuurbedrijven. Optioneel met een tag waarmee u als eigenaar de begrenzer vrijgeeft.',
+    afbeelding: '/images/begrenzers/snelheidsbegrenzer.webp',
+    afbeeldingAlt: 'Snelheidsbegrenzer-module voor inbouw in bestelbus of personenauto',
+    kort: 'Een snelheidsbegrenzer houdt uw voertuig onder een ingestelde maximumsnelheid. Ideaal voor wagenparken en verhuurbedrijven, uit te breiden met Dallas-key en GPS-geozones. Vanaf €649 incl. inbouw.',
+    intro: 'Een snelheidsbegrenzer zorgt dat uw voertuig een ingestelde maximumsnelheid niet overschrijdt. Voor meer veiligheid, lager brandstofverbruik en minder boetes, ideaal voor wagenparken en verhuurbedrijven. Uit te breiden met een Dallas-key en automatische GPS-geozones.',
     over: [
       'Met een snelheidsbegrenzer stelt u een maximumsnelheid in die het voertuig niet kan overschrijden, bijvoorbeeld 100 of 120 km/u. De begrenzer grijpt in via het motormanagement, zodat het voertuig soepel op de ingestelde snelheid blijft, zonder schokken.',
       'Ideaal voor bedrijven met bestelbussen of een wagenpark: u rijdt veiliger, verbruikt minder brandstof, heeft minder slijtage en voorkomt boetes. Ook bij jonge of onervaren bestuurders geeft een begrenzer extra rust.',
       'Speciaal interessant voor verhuurbedrijven. Uw huurders rijden nooit harder dan de snelheid die u instelt, zo beschermt u uw voertuigen tegen roekeloos rijgedrag, extra slijtage en schade, en voorkomt u gedoe met boetes achteraf.',
-      'Optioneel leveren we de begrenzer met een eigenaar-tag. Houdt u als eigenaar de tag voor de lezer, dan wordt de begrenzer vrijgegeven en rijdt u zonder beperking. Zonder tag blijft de begrenzer gewoon actief. Zo rijdt u zelf vrij, terwijl huurders of medewerkers altijd begrensd rijden.',
       'Wij bouwen de begrenzer in en stellen hem af op de snelheid die u wilt. Voor voertuigen waarvoor een begrenzer wettelijk verplicht is, zoals vrachtwagens en bussen, adviseren we u graag over de juiste oplossing.',
     ],
     voordelen: [
       'Maximumsnelheid die u zelf bepaalt',
       'Minder brandstofverbruik en CO₂-uitstoot',
       'Minder snelheidsboetes voor uw bedrijf',
-      'Veiliger rijgedrag binnen uw wagenpark',
       'Ideaal voor verhuur: huurders rijden nooit te hard',
-      'Optioneel eigenaar-tag om de begrenzer vrij te geven',
+      'Met Dallas-key tijdelijk vrijgeven door bevoegde personen',
+      'Met GPS-geozone automatisch de juiste limiet per locatie',
       'Minder slijtage aan motor, banden en remmen',
-      'Soepele werking via het motormanagement',
     ],
-    features: ['Instelbare maximumsnelheid', 'Voor wagenpark en verhuur', 'Eigenaar-tag (optioneel)', 'Professioneel afgesteld'],
-    prijzen: [],
-    metaTitle: 'Snelheidsbegrenzer inbouwen | wagenpark & verhuur',
-    metaDesc: 'Snelheidsbegrenzer laten inbouwen voor uw wagenpark of verhuurvoertuigen. Instelbare maximumsnelheid, optioneel met eigenaar-tag om de begrenzer vrij te geven.',
+    features: ['Instelbare maximumsnelheid', 'Voor wagenpark en verhuur', 'Dallas-key (optioneel)', 'GPS-geozones (optioneel)'],
+    variantenTitel: 'Uitbreidingen',
+    varianten: [
+      {
+        naam: 'Dallas-key',
+        afbeelding: '/images/begrenzers/dallas-key.webp',
+        afbeeldingAlt: 'Dallas-keys met lezer om de snelheidsbegrenzer tijdelijk uit te schakelen',
+        contain: true,
+        omschrijving: 'Met een Dallas-key schakelt u de begrenzing tijdelijk uit, bijvoorbeeld door een leidinggevende of werkplaatsmedewerker. Zonder key blijft de begrenzer gewoon actief. Zo houdt u controle binnen uw organisatie: alleen bevoegde personen hebben toegang tot een hogere snelheid. Ideaal voor verhuur, waarbij u als eigenaar zelf vrij rijdt.',
+      },
+      {
+        naam: 'GPS-geozone',
+        afbeelding: '/images/begrenzers/gps-geozone-module.webp',
+        afbeeldingAlt: 'GPS-geozone module die de snelheidslimiet aanpast op basis van locatie',
+        contain: true,
+        omschrijving: 'De GPS-geozone module past de snelheidslimiet automatisch aan op basis van de locatie van het voertuig. Rijdt het voertuig een vooraf ingestelde zone in of uit, zoals een bedrijfsterrein, haven of woonwijk, dan geldt direct de bijbehorende maximumsnelheid. Zonder dat de bestuurder iets hoeft te doen.',
+      },
+    ],
+    prijzen: [
+      {
+        naam: 'Snelheidsbegrenzer',
+        prijs: '€649',
+        detail: 'incl. inbouw en btw',
+        omschrijving: 'Begrenzer ingebouwd en afgesteld op de maximumsnelheid die u wilt.',
+        foto: '/images/begrenzers/pakket-1.webp',
+        bestelLink: 'https://buy.stripe.com/5kQfZi80TabO3JGddC3VC0b',
+      },
+      {
+        naam: 'Snelheidsbegrenzer + Dallas-key',
+        prijs: '€799',
+        detail: 'incl. inbouw en btw',
+        omschrijving: 'Bevoegde personen schakelen de begrenzing tijdelijk uit met een Dallas-key.',
+        foto: '/images/begrenzers/pakket-2.webp',
+        bestelLink: 'https://buy.stripe.com/aFacN66WPcjWgwsc9y3VC0c',
+      },
+      {
+        naam: 'Snelheidsbegrenzer + GPS-geozone',
+        prijs: '€849',
+        detail: 'incl. inbouw en btw',
+        omschrijving: 'De snelheidslimiet past zich automatisch aan per ingestelde zone.',
+        foto: '/images/begrenzers/pakket-3.webp',
+        bestelLink: 'https://buy.stripe.com/00w8wQdld5Vy6VS4H63VC0d',
+      },
+      {
+        naam: 'Snelheidsbegrenzer + Dallas-key + GPS-geozone',
+        prijs: '€999',
+        detail: 'incl. inbouw en btw',
+        omschrijving: 'Begrenzer met zowel Dallas-key als GPS-geozones, maximale controle.',
+        foto: '/images/begrenzers/pakket-4.webp',
+        bestelLink: 'https://buy.stripe.com/7sYbJ26WP2Jm2FCa1q3VC0e',
+      },
+    ],
+    metaTitle: 'Snelheidsbegrenzer inbouwen | vanaf €649 incl. montage',
+    metaDesc: 'Snelheidsbegrenzer laten inbouwen vanaf €649 incl. montage en btw. Met Dallas-key €799, met GPS-geozones €849, compleet €999. Ideaal voor wagenpark en verhuur.',
     genereerPagina: true,
   },
 ];
