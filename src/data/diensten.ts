@@ -399,6 +399,7 @@ export const diensten: Dienst[] = [
     features: ['Apple CarPlay', 'Android Auto', 'Draadloos mogelijk', 'Originele bediening behouden'],
     afbeeldingen: [
       { src: '/images/carplay/carplay-bmw.webp', alt: 'Apple CarPlay op het originele scherm van een BMW', bijschrift: 'Apple CarPlay geïntegreerd in het originele scherm' },
+      { src: '/images/carplay/carplay-toyota-iphone.webp', alt: 'iPhone verbindt met Apple CarPlay op het scherm van een Toyota', bijschrift: 'iPhone verbonden met CarPlay' },
     ],
     variantenTitel: 'Voor iPhone én Android',
     varianten: [
