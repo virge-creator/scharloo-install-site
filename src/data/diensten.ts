@@ -399,15 +399,13 @@ export const diensten: Dienst[] = [
     features: ['Apple CarPlay', 'Android Auto', 'Draadloos mogelijk', 'Originele bediening behouden'],
     afbeeldingen: [
       { src: '/images/carplay/carplay-bmw.webp', alt: 'Apple CarPlay op het originele scherm van een BMW', bijschrift: 'Apple CarPlay geïntegreerd in het originele scherm' },
-      { src: '/images/carplay/carplay-toyota-iphone.webp', alt: 'iPhone verbindt met Apple CarPlay op het scherm van een Toyota', bijschrift: 'iPhone verbonden met CarPlay' },
     ],
     variantenTitel: 'Voor iPhone én Android',
     varianten: [
       {
         naam: 'Apple CarPlay',
-        afbeelding: '/images/carplay/apple-carplay-icoon.webp',
-        afbeeldingAlt: 'Apple CarPlay logo',
-        contain: true,
+        afbeelding: '/images/carplay/carplay-toyota-iphone.webp',
+        afbeeldingAlt: 'iPhone verbindt met Apple CarPlay op het scherm van een Toyota',
         omschrijving: 'Heeft u een iPhone? Met Apple CarPlay gebruikt u Kaarten, Waze of Google Maps, Spotify, Apple Music, WhatsApp en bellen direct via het scherm van uw auto. Bediening via touchscreen, draaiknop of Siri, zodat u uw ogen op de weg houdt.',
       },
       {
