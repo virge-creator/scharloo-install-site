@@ -397,6 +397,26 @@ export const diensten: Dienst[] = [
       'Nette inbouw, geen losse kabels of houders',
     ],
     features: ['Apple CarPlay', 'Android Auto', 'Draadloos mogelijk', 'Originele bediening behouden'],
+    afbeeldingen: [
+      { src: '/images/carplay/carplay-bmw.webp', alt: 'Apple CarPlay op het originele scherm van een BMW', bijschrift: 'Apple CarPlay geïntegreerd in het originele scherm' },
+    ],
+    variantenTitel: 'Voor iPhone én Android',
+    varianten: [
+      {
+        naam: 'Apple CarPlay',
+        afbeelding: '/images/carplay/apple-carplay-icoon.webp',
+        afbeeldingAlt: 'Apple CarPlay logo',
+        contain: true,
+        omschrijving: 'Heeft u een iPhone? Met Apple CarPlay gebruikt u Kaarten, Waze of Google Maps, Spotify, Apple Music, WhatsApp en bellen direct via het scherm van uw auto. Bediening via touchscreen, draaiknop of Siri, zodat u uw ogen op de weg houdt.',
+      },
+      {
+        naam: 'Android Auto',
+        afbeelding: '/images/carplay/android-auto-schermen.webp',
+        afbeeldingAlt: 'Android Auto op verschillende autoschermen met navigatie en muziek',
+        contain: true,
+        omschrijving: 'Heeft u een Android-telefoon? Dan werkt dezelfde inbouw met Android Auto. Google Maps, Waze, Spotify en uw berichten verschijnen overzichtelijk op het autoscherm, te bedienen met touchscreen of Google Assistent.',
+      },
+    ],
     prijzen: [],
     metaTitle: 'Apple CarPlay & Android Auto inbouwen | ook achteraf',
     metaDesc: 'Apple CarPlay en Android Auto laten inbouwen, ook in auto’s die het af fabriek niet hebben. Geïntegreerd in het originele scherm, met behoud van camera en stuurbediening.',
