@@ -45,7 +45,7 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
                 <span class="rounded-full bg-brand text-white text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5">Actie</span>
                 <span class="text-gray-500 text-base line-through decoration-brand/60">{eerstePrijs.vanPrijs}</span>
               </>
-            ) : (
+            ) : !eerstePrijs.vast && (
               <span class="text-gray-500 text-sm uppercase tracking-wide">vanaf</span>
             )}
             <span class="text-brand text-lg font-bold">{eerstePrijs.prijs}</span>
@@ -64,7 +64,7 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
         {dienst.bestelLink && (
           <a href={dienst.bestelLink} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 rounded-full bg-brand px-7 py-4 font-semibold text-white transition-all duration-300 hover:bg-white hover:text-black">Direct bestellen &amp; betalen <span>→</span></a>
         )}
-        <a href={contactUrl} class={`inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 font-semibold transition-all duration-300 ${dienst.bestelLink ? 'border border-gray-700 text-white hover:border-brand hover:text-brand' : 'bg-brand text-white hover:bg-white hover:text-black'}`}>Vraag vrijblijvend advies <span>→</span></a>
+        <a href={contactUrl} class={`inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 font-semibold transition-all duration-300 ${dienst.bestelLink ? 'border border-gray-700 text-white hover:border-brand hover:text-brand' : 'bg-brand text-white hover:bg-white hover:text-black'}`}>{dienst.knopTekst ?? 'Vraag vrijblijvend advies'} <span>→</span></a>
         <a href="tel:+31182796197" class="inline-flex items-center justify-center rounded-full border border-gray-700 px-7 py-4 font-semibold text-white transition-colors hover:border-brand hover:text-brand">Bel (0182) 79 61 97</a>
       </div>
     </div>
@@ -260,7 +260,7 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
                     <div class="flex items-end justify-center gap-2">
                       {eerstePrijs.vanPrijs ? (
                         <span class="text-gray-500 text-2xl mb-2.5 line-through decoration-brand/60">{eerstePrijs.vanPrijs}</span>
-                      ) : (
+                      ) : !eerstePrijs.vast && (
                         <span class="text-gray-500 text-lg mb-2">vanaf</span>
                       )}
                       <span class="text-6xl lg:text-7xl font-black text-white leading-none">{eerstePrijs.prijs}</span>
@@ -304,7 +304,7 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
                 href={contactUrl}
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-brand text-white rounded-full px-10 py-4 font-semibold hover:bg-white hover:text-black transition-all duration-300"
               >
-                Vraag een offerte aan
+                {dienst.knopTekst ?? 'Vraag een offerte aan'}
                 <span>→</span>
               </a>
             )}
@@ -393,7 +393,7 @@ const prijsBg = (heeftVarianten || heeftExtraFotos) ? 'bg-gray-950' : 'bg-black'
             </a>
           ) : (
             <a href={contactUrl} class="motion-button group inline-flex items-center justify-center gap-3 bg-brand text-white rounded-full px-9 py-4 text-lg font-bold hover:bg-white hover:text-black transition-all duration-300">
-              Contact opnemen
+              {dienst.knopTekst ?? 'Contact opnemen'}
               <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           )}

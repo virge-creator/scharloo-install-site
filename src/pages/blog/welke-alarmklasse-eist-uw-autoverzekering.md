@@ -62,7 +62,7 @@ Voor uw verzekeraar telt niet alleen dat er een alarm in zit, maar ook dat u het
 
 Scharloo-Install is een SCM/CCV-erkend inbouwbedrijf. Direct na de inbouw ontvangt u het certificaat, dat u doorstuurt naar uw verzekeraar.
 
-Let ook op de geldigheid. Volgens de [ANWB](https://www.anwb.nl/verzekeringen/autoverzekering/beveiligingssysteem) is een certificaat voor een personenauto 36 maanden geldig, en is daarna elk jaar een keuring nodig. Zet die datum in uw agenda.
+Let ook op de geldigheid. Volgens [Kiwa SCM](https://www.kiwa.com/nl/nl/markten/automotive-en-luchtvaart/voertuigbeveiliging/het-certificaat/) is een certificaat voor een personenauto 36 maanden geldig, en is daarna elk jaar een keuring nodig. Zonder die keuring kan een verzekeraar bij diefstal weigeren uit te keren. Wij doen de [jaarlijkse alarmkeuring](/diensten/alarmkeuring/) voor 99,95 euro inclusief btw, ook als een ander bedrijf uw alarm heeft ingebouwd.
 
 ## Zo weet u welke klasse u nodig heeft
 

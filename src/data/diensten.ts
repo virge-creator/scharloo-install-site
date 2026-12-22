@@ -19,6 +19,7 @@ export interface Prijs {
   maandOmschrijving?: string; // verkopende regel: wat het abonnement biedt
   omschrijving?: string;      // korte uitleg per pakket (bij meerdere prijzen)
   foto?: string;              // productfoto per pakket, gebruikt op de bestelpagina
+  vast?: boolean;             // true = vaste prijs, dus zonder 'vanaf' ervoor
   bestelLink?: string;        // Stripe-betaallink per pakket. Leeg = "Direct aanvragen".
 }
 
@@ -37,6 +38,7 @@ export interface Dienst {
   metaDesc: string;          // SEO-omschrijving
   externLink?: { text: string; url: string }; // bv. webshop
   bestelLink?: string;       // Stripe-betaallink voor online bestellen (iDEAL). Leeg = geen bestelknop.
+  knopTekst?: string;        // tekst op de aanvraagknoppen, bv 'Plan een keuring'
   detailUrl?: string;        // overschrijft de standaard /diensten/<slug>/
   genereerPagina: boolean;   // false = geen eigen detailpagina (bv. alarmsystemen)
   afbeelding?: string;       // pad naar foto, bv '/images/diensten/target-blu-eye.jpg'
@@ -169,6 +171,48 @@ export const diensten: Dienst[] = [
     metaDesc: '',
     detailUrl: '/alarmsystemen/',
     genereerPagina: false,
+  },
+  {
+    slug: 'alarmkeuring',
+    nummer: '14',
+    title: 'Alarmkeuring',
+    subtitle: 'Jaarlijkse keuring voor uw verzekeraar',
+    knopTekst: 'Plan een keuring',
+    afbeelding: '/images/driehoek-CCV-voertuigbeveiliging-oranje.png',
+    afbeeldingAlt: 'Keurmerk CCV Voertuigbeveiliging',
+    kort: 'Is het certificaat van uw autoalarm of volgsysteem ouder dan drie jaar? Dan is een jaarlijkse keuring nodig. Wij keuren voor €99,95, ook op locatie en ook als een ander bedrijf het systeem inbouwde.',
+    intro: 'Een SCM/CCV-certificaat voor een personenauto is drie jaar geldig. Daarna moet het systeem elk jaar worden gekeurd. Wij doen dat voor een vaste prijs, bij ons in Reeuwijk of bij u op locatie.',
+    over: [
+      'Bij een keuring controleren wij of uw beveiliging nog goed werkt. Is alles in orde, dan registreren wij de keuring bij Kiwa SCM. U ontvangt een Verklaring Voertuigbeveiliging, het bewijs voor uw verzekeraar. Die is één jaar geldig.',
+      'Veel verzekeraars eisen in de polis een geldig certificaat. Is uw alarm niet op tijd gekeurd, dan kan de verzekeraar bij diefstal weigeren uit te keren, ook als het alarm gewoon werkte.',
+      'Het maakt niet uit wie het systeem heeft ingebouwd. Heeft u een auto gekocht waar al een gecertificeerd alarm in zit, dan keuren wij dat ook.',
+      'Voor vrachtwagens en werkmaterieel is het certificaat maar één jaar geldig. De eerste keuring is daar dus al na twaalf maanden nodig.',
+    ],
+    voordelen: [
+      'Bewijs voor uw verzekeraar dat uw beveiliging werkt',
+      'Vaste prijs van €99,95, inclusief btw en verklaring',
+      'Bij ons in Reeuwijk of bij u op locatie',
+      'Ook voor systemen die een ander bedrijf heeft ingebouwd',
+      'Handig voor wagenparken: meerdere voertuigen in één bezoek',
+    ],
+    features: ['Controle op werking', 'Verklaring Voertuigbeveiliging', 'Registratie bij Kiwa SCM', 'Op locatie mogelijk'],
+    variantenTitel: 'Wat wij keuren',
+    varianten: [
+      {
+        naam: 'Alarmsysteem',
+        omschrijving: 'Voor alarmen klasse 2 en 3. Wij controleren of het alarm en de startonderbreker naar behoren werken.',
+      },
+      {
+        naam: 'Voertuigvolgsysteem',
+        omschrijving: 'Voor volgsystemen klasse 4 en 5. Het systeem wordt samen met de meldkamer getest. Geef bij uw aanvraag door welk systeem u heeft, dan stemmen wij dat van tevoren af.',
+      },
+    ],
+    prijzen: [
+      { naam: 'Jaarlijkse keuring', prijs: '€99,95', detail: 'incl. btw en verklaring', vast: true },
+    ],
+    metaTitle: 'Autoalarm keuren | SCM/CCV-keuring voor €99,95',
+    metaDesc: 'Autoalarm of volgsysteem laten keuren voor uw verzekeraar? Vaste prijs €99,95 incl. btw en verklaring. In Reeuwijk of op locatie, ook voor systemen van een ander bedrijf.',
+    genereerPagina: true,
   },
   {
     slug: 'tachograaf',
