@@ -1,0 +1,94 @@
+---
+// Cookiemelding: Google Analytics wordt pas geladen nadat de bezoeker akkoord geeft.
+// De keuze staat in localStorage ('cookie-keuze': 'ja' of 'nee') en is te wijzigen
+// via elke knop met data-cookie-instellingen (footer en privacypagina).
+---
+
+<div id="cookie-melding" class="cookie-melding" role="region" aria-label="Cookiemelding" hidden>
+  <p>
+    Mogen wij met Google Analytics meten hoe onze website wordt gebruikt?
+    <a href="/privacy/#cookies">Meer informatie</a>
+  </p>
+  <div class="cookie-knoppen">
+    <button type="button" data-cookie-keuze="nee">Weigeren</button>
+    <button type="button" data-cookie-keuze="ja">Akkoord</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const GA_ID = 'G-ZL6XQ8ST48';
+    const SLEUTEL = 'cookie-keuze';
+    const melding = document.getElementById('cookie-melding');
+
+    const lees = () => { try { return localStorage.getItem(SLEUTEL); } catch (e) { return null; } };
+    const bewaar = (keuze) => { try { localStorage.setItem(SLEUTEL, keuze); } catch (e) {} };
+
+    function startAnalytics() {
+      window['ga-disable-' + GA_ID] = false;
+      if (document.getElementById('ga-script')) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      const s = document.createElement('script');
+      s.id = 'ga-script';
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    }
+
+    function stopAnalytics() {
+      window['ga-disable-' + GA_ID] = true;
+      // Eerder geplaatste Analytics-cookies opruimen
+      const domein = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach((c) => {
+        const naam = c.split('=')[0].trim();
+        if (!naam.startsWith('_ga')) return;
+        ['', '; domain=' + domein, '; domain=.' + domein].forEach((d) => {
+          document.cookie = naam + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+    }
+
+    const keuze = lees();
+    if (keuze === 'ja') startAnalytics();
+    else {
+      stopAnalytics();
+      if (keuze !== 'nee') melding.hidden = false;
+    }
+
+    document.addEventListener('click', (e) => {
+      const knop = e.target.closest('[data-cookie-keuze]');
+      if (knop) {
+        const nieuw = knop.dataset.cookieKeuze;
+        bewaar(nieuw);
+        melding.hidden = true;
+        if (nieuw === 'ja') startAnalytics(); else stopAnalytics();
+      } else if (e.target.closest('[data-cookie-instellingen]')) {
+        melding.hidden = false;
+        melding.querySelector('button').focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .cookie-melding {
+    position: fixed; z-index: 70; left: 16px; right: 16px; bottom: 16px; max-width: 26rem;
+    padding: 1.25rem; border-radius: 1rem; color: rgb(209 213 219); font-size: .9rem; line-height: 1.5;
+    background: rgb(5 7 10 / 97%); border: 1px solid rgb(255 255 255 / 16%); box-shadow: 0 18px 48px rgb(0 0 0 / 45%);
+  }
+  .cookie-melding[hidden] { display: none; }
+  .cookie-melding a { color: white; text-decoration: underline; }
+  .cookie-knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
+  .cookie-knoppen button {
+    min-height: 44px; border-radius: 9999px; font-weight: 700; color: white; cursor: pointer;
+    border: 1px solid rgb(255 255 255 / 30%); transition: background-color 220ms ease, color 220ms ease;
+  }
+  .cookie-knoppen button:hover { background: white; color: black; }
+  /* Boven de vaste contactbalk op mobiel */
+  @media (max-width: 767px) {
+    .cookie-melding { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  }
+</style>

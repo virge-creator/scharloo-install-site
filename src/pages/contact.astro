@@ -1,17 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { diensten as alleDiensten } from '../data/diensten';
 
+// Zelfde lijst als de dienstpagina's; de slug moet gelijk zijn aan ?dienst=... in de links.
 const diensten = [
-  { value: 'ritregistratie', label: 'Voertuigvolgsysteem / ritregistratie' },
-  { value: 'startblokkering', label: 'GPS + startonderbreker' },
-  { value: 'dashcam', label: 'Dashcam inbouw' },
-  { value: 'alarmsystemen', label: 'Alarmsysteem (SCM/CCV)' },
-  { value: 'blu-eye', label: 'Target Blu Eye 2' },
-  { value: 'trekhaak', label: 'Trekhaak monteren' },
-  { value: 'canbus', label: 'CAN-bus installatie' },
-  { value: 'driverid', label: 'Driver ID / RFID' },
-  { value: 'tachograaf', label: 'Tachograaf uitlezen' },
-  { value: 'io', label: 'I/O integratie' },
+  ...alleDiensten.map((d) => ({ value: d.slug, label: d.title })),
   { value: 'anders', label: 'Anders' },
 ];
 

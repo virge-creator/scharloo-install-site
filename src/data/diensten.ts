@@ -147,7 +147,6 @@ export const diensten: Dienst[] = [
     ],
     metaTitle: 'Dashcam inbouwen | onzichtbare installatie voor bewijslast',
     metaDesc: 'Dashcam laten inbouwen met een originele look, verwerkt in de spiegelkap. Vanaf €499 incl. btw en montage, afhankelijk van merk en model. Onbetwistbare bewijslast bij schade.',
-    externLink: { text: 'Bekijk de dashcam webshop', url: 'https://scharloo-install.vercel.app/nl' },
     afbeeldingen: [
       { src: '/images/BMW-dashcam-950-600.png.webp', alt: 'Dashcam netjes weggewerkt bij de binnenspiegel van een BMW', bijschrift: 'Discreet ingebouwd in een BMW' },
       { src: '/images/Volkswagen-dashcam-2.png.webp', alt: 'Dashcam geïntegreerd achter de binnenspiegel van een Volkswagen', bijschrift: 'Strakke montage in een Volkswagen' },
