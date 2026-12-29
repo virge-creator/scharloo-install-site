@@ -3,7 +3,7 @@
 // en het adres aan de Brevo-lijst toevoegen. Eén code per e-mailadres.
 //
 // Geheimen (nooit in dit bestand zetten): STRIPE_SECRET_KEY, BREVO_API_KEY
-// Variabelen: STRIPE_COUPON_ID, BREVO_LIST_ID, AFZENDER_EMAIL
+// Variabelen: STRIPE_COUPON_ID, BREVO_LIST_ID, AFZENDER_EMAIL, ANTWOORD_EMAIL
 
 const TOEGESTANE_ORIGINS = ['https://scharloo-install.nl', 'https://www.scharloo-install.nl'];
 // Actieperiode; de codes verlopen op het einde. Houd gelijk aan src/data/actie.ts.
@@ -105,7 +105,7 @@ async function stuurMail(email, code, env) {
     method: 'POST',
     body: JSON.stringify({
       sender: { name: 'Scharloo-Install', email: env.AFZENDER_EMAIL },
-      replyTo: { name: 'Scharloo-Install', email: env.AFZENDER_EMAIL },
+      replyTo: { name: 'Scharloo-Install', email: env.ANTWOORD_EMAIL },
       to: [{ email }],
       subject: 'Uw code voor 5% korting bij Scharloo-Install',
       htmlContent: mailHtml(code, datum),

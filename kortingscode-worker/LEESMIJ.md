@@ -13,10 +13,10 @@ Zet sleutels **nooit** in deze map: de repository is openbaar. Ze horen alleen i
    (en leesrecht op kortingsbonnen, als Stripe daarom vraagt).
 
 ## 2. Brevo
-1. Maak een account en een contactlijst, bijvoorbeeld "Nieuwsbrief website". Noteer het nummer van de lijst.
-2. Voeg het domein scharloo-install.nl toe en zet de DNS-records die Brevo geeft in Cloud86.
-   Laat de bestaande records van Microsoft 365 staan.
-3. Voeg info@scharloo-install.nl toe als afzender.
+1. Contactlijst "Nieuwsbrief website" is aangemaakt en heeft nummer 3.
+2. Verzenddomein is `nieuws.scharloo-install.nl`, los van Microsoft 365. Zet de vier DNS-records
+   die Brevo geeft in Cloud86 en laat alle bestaande records staan.
+3. Voeg info@nieuws.scharloo-install.nl toe als afzender.
 4. Maak een API-sleutel.
 
 ## 3. Cloudflare
@@ -28,8 +28,9 @@ Zet sleutels **nooit** in deze map: de repository is openbaar. Ze horen alleen i
 | `STRIPE_SECRET_KEY` | geheim | beperkte sleutel uit Stripe |
 | `BREVO_API_KEY` | geheim | API-sleutel uit Brevo |
 | `STRIPE_COUPON_ID` | tekst | `WELKOM5` |
-| `BREVO_LIST_ID` | tekst | nummer van de Brevo-lijst |
-| `AFZENDER_EMAIL` | tekst | `info@scharloo-install.nl` |
+| `BREVO_LIST_ID` | tekst | `3` |
+| `AFZENDER_EMAIL` | tekst | `info@nieuws.scharloo-install.nl` |
+| `ANTWOORD_EMAIL` | tekst | `info@scharloo-install.nl` |
 
 3. Publiceer en kopieer het adres (eindigt op `.workers.dev`).
 
