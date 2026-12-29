@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogPost.astro
 title: "Het 2G-netwerk verdwijnt: werkt uw GPS-tracker of volgsysteem straks nog?"
-description: "Het 2G-netwerk verdwijnt in Nederland, bij de ene provider eerder dan bij de andere. Oudere GPS-trackers en volgsystemen kunnen daardoor hun verbinding verliezen. Lees hoe u controleert of uw voertuig nog beveiligd is en wat u kunt doen."
+description: "Eind 2027 is 2G bij twee van de drie Nederlandse netwerken verdwenen. Oudere GPS-trackers en volgsystemen kunnen daardoor hun verbinding verliezen. Lees hoe u controleert of uw voertuig nog beveiligd is en wat u kunt doen."
 date: 2026-12-29
 author: "Scharloo-Install"
 tags: ["2G", "GPS-tracking", "Voertuigvolgsysteem", "Voertuigbeveiliging"]
@@ -15,7 +15,9 @@ Een GPS-tracker weet via satellieten waar uw voertuig is. Om dat aan u of de mel
 
 - **Odido:** is in 2023 al gestopt met 2G.
 - **KPN:** [stopt op 1 december 2027](https://www.kpn.com/zakelijk/mobiel/2g-3g-naar-4g-of-5g).
-- **Vodafone:** heeft nog geen vaste einddatum genoemd.
+- **Vodafone:** heeft nog geen vaste einddatum genoemd. Volgens [berichten uit de markt](https://www.csl-group.com/nl/blogs/de-2g-uitfasering-in-nederland-betrouwbare-iot-plannen-voor-na-2g/) wordt het 2028 of 2029.
+
+**Onze verwachting:** na 2027 kunt u voor de beveiliging van uw voertuig niet meer op 2G vertrouwen. Er is dan hooguit één netwerk over, zonder alternatief als dat uitvalt of geen bereik heeft. Zorg daarom dat uw systeem uiterlijk eind 2027 via 4G werkt, ongeacht uw provider.
 
 Andere aanbieders van simkaarten gebruiken een van deze drie netwerken. De naam op uw factuur zegt dus niet altijd op welk netwerk uw systeem draait.
 
@@ -51,7 +53,7 @@ Komt u er niet uit? Stuur ons het merk en type van uw systeem en het kenteken vi
 
 ## Vervangen: wacht niet tot het laatste moment
 
-Werkt uw systeem al via 4G, dan hoeft u waarschijnlijk niets te doen. Kan het alleen 2G gebruiken, dan is vervangen meestal de oplossing. Doe dat op tijd:
+Werkt uw systeem al via 4G, dan hoeft u waarschijnlijk niets te doen. Kan het alleen 2G gebruiken, dan is vervangen meestal de oplossing. Doe dat ruim voor eind 2027:
 
 - Vlak voordat een netwerk stopt, willen veel bedrijven tegelijk vervangen. Dan kunnen de wachttijden oplopen.
 - U kunt de vervanging combineren met onderhoud, zodat uw voertuig maar één keer stilstaat.
