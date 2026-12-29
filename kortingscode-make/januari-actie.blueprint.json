@@ -1,0 +1,281 @@
+{
+  "name": "Januari-actie: 5% kortingscode",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Aanmelding popup"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.brevo.com/v3/contacts/{{encodeURL(lower(trim(1.email)))}}",
+        "serializeUrl": false,
+        "method": "get",
+        "headers": [
+          {
+            "name": "api-key",
+            "value": "PLAK_HIER_BREVO_SLEUTEL"
+          },
+          {
+            "name": "accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "40",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Staat al op lijst?"
+        }
+      },
+      "filter": {
+        "name": "Geldig adres en actie loopt",
+        "conditions": [
+          [
+            {
+              "a": "{{trim(1.email)}}",
+              "o": "text:pattern",
+              "b": "^[^\\s@<>\"\\\\]+@[^\\s@<>\"\\\\]+\\.[^\\s@<>\"\\\\]{2,}$"
+            },
+            {
+              "a": "{{1.website}}",
+              "o": "notexist"
+            },
+            {
+              "a": "{{now}}",
+              "o": "date:less",
+              "b": "2027-01-31T23:59:59+01:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.stripe.com/v1/promotion_codes",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer PLAK_HIER_STRIPE_SLEUTEL"
+          },
+          {
+            "name": "Stripe-Version",
+            "value": "2024-06-20"
+          }
+        ],
+        "qs": [],
+        "bodyType": "x_www_form_urlencoded",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "40",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "fields": [
+          {
+            "key": "coupon",
+            "value": "WELKOM5"
+          },
+          {
+            "key": "max_redemptions",
+            "value": "1"
+          },
+          {
+            "key": "expires_at",
+            "value": "1801436399"
+          }
+        ],
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Code maken in Stripe"
+        }
+      },
+      "filter": {
+        "name": "Nog niet aangemeld",
+        "conditions": [
+          [
+            {
+              "a": "{{2.statusCode}}",
+              "o": "number:equal",
+              "b": "404"
+            }
+          ],
+          [
+            {
+              "a": "{{2.statusCode}}",
+              "o": "number:equal",
+              "b": "200"
+            },
+            {
+              "a": ",{{join(2.data.listIds; \",\")}},",
+              "o": "text:notcontain",
+              "b": ",3,"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "api-key",
+            "value": "PLAK_HIER_BREVO_SLEUTEL"
+          },
+          {
+            "name": "accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "40",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "contentType": "application/json",
+        "data": "{\"sender\": {\"name\": \"Scharloo-Install\", \"email\": \"info@nieuws.scharloo-install.nl\"}, \"replyTo\": {\"name\": \"Scharloo-Install\", \"email\": \"info@scharloo-install.nl\"}, \"to\": [{\"email\": \"{{lower(trim(1.email))}}\"}], \"subject\": \"Uw code voor 5% korting bij Scharloo-Install\", \"htmlContent\": \"<!doctype html><html lang=\\\"nl\\\"><body style=\\\"margin:0;background:#f3f4f6;font-family:Arial,sans-serif;color:#111827\\\"><div style=\\\"max-width:560px;margin:0 auto;padding:32px 20px\\\"><div style=\\\"background:#000;border-radius:12px 12px 0 0;padding:24px;text-align:center\\\"><img src=\\\"https://scharloo-install.nl/images/logo-scharloo.png\\\" alt=\\\"Scharloo-Install\\\" height=\\\"70\\\" style=\\\"height:70px\\\"></div><div style=\\\"background:#fff;border-radius:0 0 12px 12px;padding:32px 24px;font-size:16px;line-height:1.6\\\"><h1 style=\\\"font-size:22px;margin:0 0 16px\\\">Bedankt voor uw aanmelding</h1><p style=\\\"margin:0 0 20px\\\">Met deze persoonlijke code krijgt u 5% korting op één online bestelling:</p><p style=\\\"margin:0 0 20px;padding:16px;border:2px dashed #1681de;border-radius:8px;text-align:center;font-size:22px;font-weight:bold;letter-spacing:1px\\\">{{3.data.code}}</p><p style=\\\"margin:0 0 24px\\\">Kies uw product en vul de code in bij het afrekenen. De code is geldig tot en met 31 januari 2027.</p><p style=\\\"margin:0 0 24px;text-align:center\\\"><a href=\\\"https://scharloo-install.nl/bestellen/\\\" style=\\\"display:inline-block;background:#1681de;color:#fff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:999px\\\">Bekijk het aanbod</a></p><p style=\\\"margin:0;color:#4b5563;font-size:14px\\\">Vragen? Bel (0182) 79 61 97 of antwoord op deze e-mail.</p><p style=\\\"margin:16px 0 0;color:#4b5563;font-size:14px\\\">U staat nu op de lijst voor onze nieuwsbrief met acties en tips. Liever niet? Antwoord met \\\"afmelden\\\".</p></div><p style=\\\"text-align:center;color:#6b7280;font-size:12px;margin:20px 0 0\\\">Scharloo-Install B.V., Leeghwaterstraat 33-05, 2811 DT Reeuwijk</p></div></body></html>\", \"textContent\": \"Bedankt voor uw aanmelding.\\n\\nUw persoonlijke kortingscode: {{3.data.code}}\\n\\nHiermee krijgt u 5% korting op één online bestelling. De code is geldig tot en met 31 januari 2027.\\n\\nKies uw product op https://scharloo-install.nl/bestellen/ en vul de code in bij het afrekenen.\\n\\nVragen? Bel (0182) 79 61 97 of antwoord op deze e-mail.\\n\\nU staat nu op de lijst voor onze nieuwsbrief met acties en tips. Liever niet? Antwoord met \\\"afmelden\\\".\\n\\nScharloo-Install B.V., Leeghwaterstraat 33-05, 2811 DT Reeuwijk\"}",
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Mail met code"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.brevo.com/v3/contacts",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "api-key",
+            "value": "PLAK_HIER_BREVO_SLEUTEL"
+          },
+          {
+            "name": "accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "40",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "contentType": "application/json",
+        "data": "{\"email\": \"{{lower(trim(1.email))}}\", \"listIds\": [3], \"updateEnabled\": true}",
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Op nieuwsbrieflijst"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": true,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

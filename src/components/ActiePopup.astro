@@ -72,6 +72,7 @@ const tonen = actie.endpoint !== '' && !actie.nietOp.includes(Astro.url.pathname
 
     const form = popup.querySelector('form')!;
     const veld = form.elements.namedItem('email') as HTMLInputElement;
+    const valstrik = form.elements.namedItem('website') as HTMLInputElement;
     const fout = popup.querySelector('.actie-fout') as HTMLElement;
     const knop = form.querySelector('button')!;
     const toonFout = (tekst: string) => { fout.textContent = tekst; fout.hidden = false; };
@@ -84,16 +85,13 @@ const tonen = actie.endpoint !== '' && !actie.nietOp.includes(Astro.url.pathname
       knop.disabled = true;
       knop.textContent = 'Bezig met versturen…';
       try {
-        const res = await fetch(popup.dataset.endpoint!, {
+        // Make geeft geen leesbaar antwoord terug aan een andere site; alleen een
+        // verbindingsfout is hier zichtbaar. De controles zelf zitten in het scenario.
+        await fetch(popup.dataset.endpoint!, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          mode: 'no-cors',
+          body: new URLSearchParams({ email: veld.value.trim(), website: valstrik.value }),
         });
-        const data = await res.json();
-        if (!data.ok) {
-          toonFout(data.fout === 'email' ? 'Vul een geldig e-mailadres in.' : data.fout === 'periode' ? 'Deze actie is afgelopen.' : 'Dat lukte niet. Probeer het later opnieuw of bel (0182) 79 61 97.');
-          return;
-        }
         bewaar('klaar');
         (popup.querySelector('[data-actie-stap="formulier"]') as HTMLElement).hidden = true;
         const klaar = popup.querySelector('[data-actie-stap="klaar"]') as HTMLElement;
