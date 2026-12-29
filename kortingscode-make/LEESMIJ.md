@@ -15,9 +15,14 @@ Exporteer het scenario dus ook niet terug naar deze map nadat de sleutels zijn i
 1. Scenarios > Create a new scenario > menu met drie puntjes > Import Blueprint >
    `januari-actie.blueprint.json`.
 2. Klik op de eerste module (webhook), maak een nieuwe webhook aan en kopieer het adres.
-3. Vervang `PLAK_HIER_STRIPE_SLEUTEL` in module 3 (laat `Bearer ` ervoor staan).
+3. Vervang `PLAK_HIER_STRIPE_SLEUTEL` in module 3 (laat `Bearer ` ervoor staan; Name blijft
+   `Authorization`). Controleer of onder Fields vier regels staan: `promotion[type]` = coupon,
+   `promotion[coupon]` = WELKOM5, `max_redemptions` = 1 en `expires_at`. Bij het importeren
+   kunnen die wegvallen; vul ze dan met de hand in.
 4. Vervang `PLAK_HIER_BREVO_SLEUTEL` in module 2, 4 en 5.
-5. Sla op en zet het scenario aan.
+5. Instellingen (tandwiel): Store incomplete executions = Yes, Process data in order = No.
+   Anders zet Make het scenario uit na één fout.
+6. Sla op en zet het scenario aan.
 
 Sleutels:
 - Stripe: beperkte sleutel met alleen schrijfrecht op promotiecodes (en leesrecht op

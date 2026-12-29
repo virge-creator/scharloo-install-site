@@ -2,7 +2,7 @@
 // `endpoint` is het webhookadres van het Make-scenario (zie kortingscode-make/).
 // Leeg = de popup staat uit en komt niet op de site.
 export const actie = {
-  endpoint: '',
+  endpoint: 'https://hook.eu1.make.com/sqfhj7lnqojj7kb8i2mvvwdxlsvhctdf',
   // Actieperiode. Pas bij een nieuwe actie ook de datums in Make aan.
   start: '2027-01-01T00:00:00+01:00',
   eind: '2027-01-31T23:59:59+01:00',
