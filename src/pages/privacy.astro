@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { actie } from '../data/actie';
 ---
 
 <Layout title="Privacy" description="Privacybeleid van Scharloo-Install.">
@@ -23,6 +24,17 @@ import Layout from '../layouts/Layout.astro';
           Wij verkopen uw gegevens niet. Het formulier wordt technisch verwerkt door 
           Web3Forms, en online betalingen verlopen via Stripe.
         </p>
+
+        {actie.endpoint !== '' && (
+          <>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-4">Acties per e-mail</h2>
+            <p>
+              Meldt u zich aan voor onze acties, dan gebruiken wij uw e-mailadres om u de 
+              kortingscode en daarna acties en tips te sturen. Wij gebruiken hiervoor Brevo. 
+              U kunt zich altijd afmelden via de link in onze e-mails of via info@scharloo-install.nl.
+            </p>
+          </>
+        )}
 
         <h2 id="cookies" class="text-2xl font-bold text-white mt-12 mb-4" style="scroll-margin-top:8rem">Cookies</h2>
         <p>
